@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migros 1Ç 2026 - Yönetici Özeti (Executive Dashboard)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        bcg: {
+                            dark: '#0B3B24',    /* Deep Consulting Green */
+                            light: '#145A38',
+                            gray: '#F3F4F6',
+                            text: '#333333'
+                        },
+                        migros: {
+                            orange: '#F47920'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #E2E8F0;
+        }
+        .insight-box {
+            border-left: 4px solid #F47920;
+            background-color: #F8FAFC;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-bcg-dark text-white px-6 py-4 flex justify-between items-center shadow-md">
+        <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-chart-line text-migros-orange text-2xl"></i>
+            <div>
+                <h1 class="text-xl font-bold tracking-wide">MİGROS TİCARET A.Ş.</h1>
+                <p class="text-xs text-gray-300">Yönetici Özeti Dashboard (Executive Summary) | 1Ç 2026</p>
+            </div>
+        </div>
+        <div class="text-sm text-gray-300 font-medium">
+            <i class="fa-solid fa-circle-info mr-1"></i> Veriler TMS 29 Enflasyon Muhasebesi etkilerini içerir.
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+        <!-- Executive Summary Section (BCG Style) -->
+        <div class="card p-6 bg-white">
+            <h2 class="text-lg font-bold text-bcg-dark mb-4 border-b pb-2 uppercase tracking-wider"><i class="fa-solid fa-lightbulb text-migros-orange mr-2"></i>Stratejik İçgörüler (Key Takeaways)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="insight-box p-4 rounded">
+                    <h3 class="font-bold text-sm mb-2 text-bcg-dark">Güçlü Hacim & Büyüme</h3>
+                    <p class="text-sm text-gray-600">Reel birebir (LFL) büyüme <b>%3.0</b> olarak gerçekleşti. Hacim artışının desteğiyle konsolide satışlar <b>109,2 Milyar TL'ye</b> (+%6,4) ulaştı. Toplam pazar payı %9,9'da korundu.</p>
+                </div>
+                <div class="insight-box p-4 rounded">
+                    <h3 class="font-bold text-sm mb-2 text-bcg-dark">Dijital & Fintek İvmelenmesi</h3>
+                    <p class="text-sm text-gray-600">Migros One GMV'si <b>%23 büyüme ile 25,4 Milyar TL</b>'ye, e-ticaretin toplam satışlar içindeki payı ise <b>%23,5'e</b> (+240 bps) yükseldi. MoneyPay ödeme hacmi %148 arttı.</p>
+                </div>
+                <div class="insight-box p-4 rounded">
+                    <h3 class="font-bold text-sm mb-2 text-bcg-dark">Verimlilik Odaklı Kârlılık</h3>
+                    <p class="text-sm text-gray-600">Faaliyet giderlerindeki 80 bps iyileşme brüt marjdaki daralmayı telafi etti. FAVÖK marjı (etkiler hariç) %4,4 seviyesine ulaşırken, Net Kar <b>%19 artışla 1,61 Milyar TL</b> oldu.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPIs Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- KPI 1 -->
+            <div class="card p-5 relative overflow-hidden">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Net Satışlar</p>
+                        <h3 class="text-2xl font-bold text-bcg-dark mt-1">₺109,2 Mlr</h3>
+                        <p class="text-sm font-medium text-green-600 mt-2"><i class="fa-solid fa-arrow-up mr-1"></i>%6,4 <span class="text-gray-400 text-xs font-normal">vs 1Ç25</span></p>
+                    </div>
+                    <div class="bg-gray-100 p-3 rounded-full text-bcg-light">
+                        <i class="fa-solid fa-shopping-cart"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- KPI 2 -->
+            <div class="card p-5 relative overflow-hidden">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Konsolide FAVÖK</p>
+                        <h3 class="text-2xl font-bold text-bcg-dark mt-1">₺5,29 Mlr</h3>
+                        <p class="text-sm font-medium text-green-600 mt-2"><i class="fa-solid fa-arrow-up mr-1"></i>%10,0 <span class="text-gray-400 text-xs font-normal">(Marj: %4,8)</span></p>
+                    </div>
+                    <div class="bg-gray-100 p-3 rounded-full text-bcg-light">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI 3 -->
+            <div class="card p-5 relative overflow-hidden">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Net Dönem Karı</p>
+                        <h3 class="text-2xl font-bold text-bcg-dark mt-1">₺1,61 Mlr</h3>
+                        <p class="text-sm font-medium text-green-600 mt-2"><i class="fa-solid fa-arrow-up mr-1"></i>%19,0 <span class="text-gray-400 text-xs font-normal">vs 1Ç25</span></p>
+                    </div>
+                    <div class="bg-gray-100 p-3 rounded-full text-bcg-light">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI 4 -->
+            <div class="card p-5 relative overflow-hidden">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Toplam Mağaza / Yeni</p>
+                        <h3 class="text-2xl font-bold text-bcg-dark mt-1">3.812</h3>
+                        <p class="text-sm font-medium text-migros-orange mt-2"><i class="fa-solid fa-plus mr-1"></i>51 <span class="text-gray-400 text-xs font-normal">Yeni (1Ç26)</span></p>
+                    </div>
+                    <div class="bg-gray-100 p-3 rounded-full text-bcg-light">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- LFL Growth -->
+            <div class="card p-5">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-base font-bold text-bcg-dark">Reel Birebir (L-f-L) Büyüme Gelişimi</h3>
+                    <span class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">Enflasyondan Arındırılmış</span>
+                </div>
+                <div class="h-64">
+                    <canvas id="lflChart"></canvas>
+                </div>
+                <p class="text-xs text-gray-500 mt-3 text-center">Sepet büyümesindeki güçlü artış, planlanan pazarlama faaliyetlerinin durdurulması kaynaklı trafik düşüşünü telafi etti.</p>
+            </div>
+
+            <!-- Online Ecosystem -->
+            <div class="card p-5">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-base font-bold text-bcg-dark">Online Operasyonlar (Migros One)</h3>
+                    <span class="text-xs bg-migros-orange text-white px-2 py-1 rounded">Hızlı Büyüme</span>
+                </div>
+                <div class="h-64">
+                    <canvas id="onlineChart"></canvas>
+                </div>
+                <p class="text-xs text-gray-500 mt-3 text-center">E-Ticaretin toplam satışlar içindeki payı %23,5'e ulaştı. Migros Yemek GMV'si yıllık %54 büyüdü.</p>
+            </div>
+        </div>
+
+        <!-- Lower Section (Fintech & CapEx) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Fintech -->
+            <div class="card p-5 lg:col-span-2">
+                <h3 class="text-base font-bold text-bcg-dark mb-4 border-b pb-2">Fintek Operasyonları: MoneyPay</h3>
+                <div class="grid grid-cols-3 gap-4 mb-4">
+                    <div class="text-center p-3 bg-gray-50 rounded">
+                        <p class="text-xs text-gray-500 mb-1">Toplam Ödeme Hacmi</p>
+                        <p class="text-xl font-bold text-bcg-dark">37,1 Mlr TL</p>
+                        <p class="text-xs text-green-600 font-bold">+%148</p>
+                    </div>
+                    <div class="text-center p-3 bg-gray-50 rounded">
+                        <p class="text-xs text-gray-500 mb-1">Günlük İşlem Sayısı</p>
+                        <p class="text-xl font-bold text-bcg-dark">373 Bin</p>
+                        <p class="text-xs text-green-600 font-bold">+%64</p>
+                    </div>
+                    <div class="text-center p-3 bg-gray-50 rounded">
+                        <p class="text-xs text-gray-500 mb-1">Kayıtlı Kullanıcı</p>
+                        <p class="text-xl font-bold text-bcg-dark">5,1 Milyon</p>
+                        <p class="text-xs text-gray-500 mt-1">+1,4 Milyon (Yıllık)</p>
+                    </div>
+                </div>
+                <div class="h-40">
+                    <canvas id="fintechChart"></canvas>
+                </div>
+            </div>
+
+            <!-- CapEx -->
+            <div class="card p-5">
+                <h3 class="text-base font-bold text-bcg-dark mb-4 border-b pb-2">Yatırım Harcamaları Kırılımı</h3>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-gray-600">Toplam CapEx (1Ç26):</span>
+                    <span class="font-bold text-bcg-dark">2.620 Milyon TL</span>
+                </div>
+                <div class="flex justify-between text-sm mb-4">
+                    <span class="text-gray-600">CapEx / Satışlar:</span>
+                    <span class="font-bold text-bcg-dark">%3,8</span>
+                </div>
+                <div class="h-48 relative">
+                    <canvas id="capexChart"></canvas>
+                </div>
+                <p class="text-xs text-gray-500 mt-2 text-center">Teknoloji (Jet kasa, dijital etiket) yatırımlarının ilk çeyreğe çekilmesi oransal artış yarattı.</p>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="text-center text-xs text-gray-400 mt-8 pb-4">
+            <p>Migros Ticaret A.Ş. 1Ç 2026 Şirket Sunumu referans alınarak hazırlanmıştır. Tüm finansal veriler TMS 29 (Enflasyon Muhasebesi) standartlarına göre düzeltilmiştir.</p>
+        </div>
+
+    </div>
+
+    <!-- Chart Configuration Script -->
+    <script>
+        // Colors
+        const bcgDark = '#0B3B24';
+        const bcgLight = '#145A38';
+        const migrosOrange = '#F47920';
+        const grayLight = '#E2E8F0';
+
+        // 1. LFL Chart (Line)
+        const ctxLfl = document.getElementById('lflChart').getContext('2d');
+        new Chart(ctxLfl, {
+            type: 'line',
+            data: {
+                labels: ['1Ç 2025', '2Ç 2025', '3Ç 2025', '4Ç 2025', '1Ç 2026'],
+                datasets: [
+                    {
+                        label: 'Reel Birebir Büyüme (%)',
+                        data: [4.3, 4.1, 3.1, 3.0, 3.0],
+                        borderColor: bcgDark,
+                        backgroundColor: bcgDark,
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointRadius: 4
+                    },
+                    {
+                        label: 'Birebir Sepet Büyümesi (%)',
+                        data: [3.4, 3.6, 4.2, 4.4, 4.2],
+                        borderColor: migrosOrange,
+                        backgroundColor: migrosOrange,
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointRadius: 4
+                    },
+                    {
+                        label: 'Birebir Trafik Büyümesi (%)',
+                        data: [0.7, 1.7, 0.9, 0.5, -1.1],
+                        borderColor: '#94A3B8',
+                        backgroundColor: '#94A3B8',
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointRadius: 4,
+                        borderDash: [5, 5]
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 6, font: {family: 'Inter', size: 11} } }
+                },
+                scales: {
+                    y: { grid: { borderDash: [2, 2], color: grayLight } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // 2. Online Ecosystem Chart (Bar)
+        const ctxOnline = document.getElementById('onlineChart').getContext('2d');
+        new Chart(ctxOnline, {
+            type: 'bar',
+            data: {
+                labels: ['1Ç 2023', '1Ç 2024', '1Ç 2025', '1Ç 2026'],
+                datasets: [
+                    {
+                        label: 'Migros One GMV (Milyar TL)',
+                        data: [12.9, 17.3, 20.6, 25.4],
+                        backgroundColor: bcgLight,
+                        borderRadius: 4,
+                        barPercentage: 0.6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { grid: { borderDash: [2, 2], color: grayLight } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // 3. Fintech Revenue Chart (Bar)
+        const ctxFintech = document.getElementById('fintechChart').getContext('2d');
+        new Chart(ctxFintech, {
+            type: 'bar',
+            data: {
+                labels: ['1Ç 2024', '1Ç 2025', '1Ç 2026'],
+                datasets: [
+                    {
+                        label: 'MoneyPay Hasılat (Milyon TL)',
+                        data: [121, 345, 877],
+                        backgroundColor: migrosOrange,
+                        borderRadius: 4,
+                        barPercentage: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { grid: { borderDash: [2, 2], color: grayLight } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // 4. CapEx Doughnut Chart
+        const ctxCapex = document.getElementById('capexChart').getContext('2d');
+        new Chart(ctxCapex, {
+            type: 'doughnut',
+            data: {
+                labels: ['Yeni Mağazalar', 'Teknoloji/Jet Kasa', 'Bakım Onarım', 'İştirakler', 'Yeni Dağıtım Mrkz.'],
+                datasets: [{
+                    data: [44, 30, 17, 6, 3],
+                    backgroundColor: [
+                        bcgDark,
+                        bcgLight,
+                        '#477a62',
+                        migrosOrange,
+                        '#FCD34D'
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            usePointStyle: true,
+                            boxWidth: 8,
+                            font: { family: 'Inter', size: 10 }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
